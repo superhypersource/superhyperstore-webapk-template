@@ -17,6 +17,11 @@ on:
         description: "Short lowercase identifier used for the package and release tag"
         required: true
         type: string
+      source_repo:
+        description: "Optional source repository name shown in release notes"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -41,7 +46,7 @@ jobs:
           APP_NAME: ${{ inputs.app_name }}
           START_URL: ${{ inputs.start_url }}
           SLUG: ${{ inputs.slug }}
-          SOURCE_REPO: ${{ github.repository }}
+          SOURCE_REPO: ${{ inputs.source_repo || github.repository }}
           VERSION_CODE: ${{ github.run_number }}
         run: |
           set -euo pipefail
@@ -56,7 +61,7 @@ jobs:
           APK_PATH: ${{ steps.build.outputs.apk_path }}
           APP_NAME: ${{ steps.build.outputs.safe_name }}
           PACKAGE_NAME: ${{ steps.build.outputs.package_name }}
-          SOURCE_REPO: ${{ github.repository }}
+          SOURCE_REPO: ${{ inputs.source_repo || github.repository }}
           START_URL: ${{ inputs.start_url }}
         run: |
           set -euo pipefail

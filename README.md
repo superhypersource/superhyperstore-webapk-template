@@ -16,4 +16,8 @@ Release asset named `superhyperstore-webapk-<slug>.apk`.
   uninstall an older build of the same app before installing a newer one.
 
 You can also trigger a build by hand from the **Actions** tab with
-`app_name`, `start_url` and `slug` inputs.
+`app_name`, `start_url`, `slug` and an optional `source_repo` input.
+
+To update an app, run the workflow again with the same `slug`. The package
+name stays the same and the new release gets a higher version code. Because
+each build uses a new signing key, uninstall the old preview install first.
